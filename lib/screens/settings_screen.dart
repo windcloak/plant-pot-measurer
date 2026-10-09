@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../models/measurement_unit.dart';
 import '../services/unit_preference_store.dart';
+
+const _privacyPolicyUrl =
+    'https://windcloak.github.io/plant-pot-measurer/privacy-policy.html';
 
 /// Lets the user choose whether lengths are shown and entered in
 /// centimeters or inches by default, throughout the whole app.
@@ -30,6 +34,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Future<void> _select(MeasurementUnit unit) async {
     setState(() => _unit = unit);
     await UnitPreferenceStore.save(unit);
+  }
+
+  Future<void> _openPrivacyPolicy() async {
+    final opened = await launchUrl(
+      Uri.parse(_privacyPolicyUrl),
+      mode: LaunchMode.externalApplication,
+    );
+    if (!opened && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Could not open the privacy policy.')),
+      );
+    }
   }
 
   @override
@@ -72,6 +88,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             },
                           ),
                       ],
+                    ),
+                  ),
+                  const SizedBox(height: 24),
+                  Card(
+                    child: ListTile(
+                      leading: const Icon(Icons.privacy_tip_outlined),
+                      title: const Text('Privacy policy'),
+                      trailing: const Icon(Icons.open_in_new, size: 18),
+                      onTap: _openPrivacyPolicy,
                     ),
                   ),
                 ],
