@@ -47,16 +47,26 @@ class HistoryDetailScreen extends StatelessWidget {
                 ),
               ),
             const SizedBox(height: 20),
-            DimensionRow(
-              label: 'Top diameter',
-              valueCm: measurement.topDiameterCm,
-              unit: unit,
-            ),
-            DimensionRow(
-              label: 'Bottom diameter',
-              valueCm: measurement.bottomDiameterCm,
-              unit: unit,
-            ),
+            if (measurement.shape == PotShape.cylinder)
+              DimensionRow(
+                label: 'Diameter',
+                valueCm:
+                    (measurement.topDiameterCm + measurement.bottomDiameterCm) /
+                    2,
+                unit: unit,
+              )
+            else ...[
+              DimensionRow(
+                label: 'Top diameter',
+                valueCm: measurement.topDiameterCm,
+                unit: unit,
+              ),
+              DimensionRow(
+                label: 'Bottom diameter',
+                valueCm: measurement.bottomDiameterCm,
+                unit: unit,
+              ),
+            ],
             DimensionRow(
               label: 'Height',
               valueCm: measurement.heightCm,

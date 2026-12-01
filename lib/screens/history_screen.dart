@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 
 import '../models/measurement_unit.dart';
+import '../models/pot_shape.dart';
 import '../models/saved_measurement.dart';
 import '../services/measurement_history_store.dart';
 import '../services/unit_preference_store.dart';
@@ -121,12 +122,20 @@ class _HistoryScreenState extends State<HistoryScreen> {
                             )
                           : const Icon(Icons.local_florist, size: 40),
                       title: Text(
-                        '${_unit.fromCm(item.topDiameterCm).toStringAsFixed(1)} × '
-                        '${_unit.fromCm(item.bottomDiameterCm).toStringAsFixed(1)} × '
-                        '${_unit.fromCm(item.heightCm).toStringAsFixed(1)} '
-                        '${_unit.abbreviation}',
+                        item.shape == PotShape.cylinder
+                            ? '${_unit.fromCm((item.topDiameterCm + item.bottomDiameterCm) / 2).toStringAsFixed(1)} × '
+                                  '${_unit.fromCm(item.heightCm).toStringAsFixed(1)} '
+                                  '${_unit.abbreviation}'
+                            : '${_unit.fromCm(item.topDiameterCm).toStringAsFixed(1)} × '
+                                  '${_unit.fromCm(item.bottomDiameterCm).toStringAsFixed(1)} × '
+                                  '${_unit.fromCm(item.heightCm).toStringAsFixed(1)} '
+                                  '${_unit.abbreviation}',
                       ),
-                      subtitle: Text(_formatTimestamp(item.timestamp)),
+                      subtitle: Text(
+                        '${item.referenceObjectName}\n'
+                        '${_formatTimestamp(item.timestamp)}',
+                      ),
+                      isThreeLine: true,
                       trailing: Text(
                         '${gallons.toStringAsFixed(1)} gal',
                         style: Theme.of(context).textTheme.titleMedium

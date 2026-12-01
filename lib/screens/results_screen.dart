@@ -171,16 +171,30 @@ class _ResultsScreenState extends State<ResultsScreen> {
                 ),
               ),
             const SizedBox(height: 20),
-            DimensionRow(label: 'Top diameter', valueCm: topD, unit: _unit),
-            DimensionRow(
-              label: 'Bottom diameter',
-              valueCm: bottomD,
-              unit: _unit,
-            ),
+            if (session.shape == PotShape.cylinder)
+              // A cylinder has one width; the two taps are averaged (same
+              // as the volume calculation) so the numbers stay consistent.
+              DimensionRow(
+                label: 'Diameter',
+                valueCm: (topD + bottomD) / 2,
+                unit: _unit,
+              )
+            else ...[
+              DimensionRow(label: 'Top diameter', valueCm: topD, unit: _unit),
+              DimensionRow(
+                label: 'Bottom diameter',
+                valueCm: bottomD,
+                unit: _unit,
+              ),
+            ],
             DimensionRow(label: 'Height', valueCm: h, unit: _unit),
             const SizedBox(height: 8),
             Text(
               'Shape: ${session.shape.label}',
+              style: Theme.of(context).textTheme.bodyMedium,
+            ),
+            Text(
+              'Reference object: ${session.referenceObject.name}',
               style: Theme.of(context).textTheme.bodyMedium,
             ),
             if (hasCorrection)
